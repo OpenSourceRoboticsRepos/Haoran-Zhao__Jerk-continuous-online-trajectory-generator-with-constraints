@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.bash, docker/otg_demo.cpp, docker/sim_check.py, docker/launch/ur3_gazebo_headless.launch
 base_image: osrf/ros:melodic-desktop-full-bionic
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: (1) standalone OTG validation on 2x305 random/representative 3-DoF problems with arbitrary initial state vs Ruckig; (2) headless Gazebo UR3 + MoveIt + moveit_servo + upstream robot_controller driven through its keyboard interface, EE must follow the moving target
 run_command: docker build -t osrr/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo . && docker run --rm --name osrr_jerkotg -e ROS_MASTER_URI=http://localhost:11353 osrr/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo
 result: success
-result_detail: OTG: 610/610 trajectories reach the goal (err <= 3e-5), jerk/acc limits always held, 305/305 (alpha=0.01) and 291/305 (alpha=0.5) within all limits, duration 1.001x/1.038x Ruckig; Gazebo UR3: 3/3 online re-targeting steps tracked to 0.2-0.6 mm
+result_detail: "OTG: 610/610 trajectories reach the goal (err <= 3e-5), jerk/acc limits always held, 305/305 (alpha=0.01) and 291/305 (alpha=0.5) within all limits, duration 1.001x/1.038x Ruckig; Gazebo UR3: 3/3 online re-targeting steps tracked to 0.2-0.6 mm"
 fixes: expired ROS apt key in base image; build Ruckig v0.6.3 from source with CMake 3.10 syntax; headless copy of gazebo launch (upstream hardcodes gui:=true); keyboard-driven robot_controller fed via a FIFO on stdin
 image_size: 2.9 GB
 build_minutes: 8
 work_minutes: 75
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
