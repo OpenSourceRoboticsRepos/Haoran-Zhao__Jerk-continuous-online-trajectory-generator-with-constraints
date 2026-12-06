@@ -80,7 +80,8 @@ Full log: `/data/ecervera/replication_scratch/Haoran-Zhao__Jerk-continuous-onlin
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/Haoran-Zhao__Jerk-continuous-online-trajectory-generator-with-constraints
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Haoran-Zhao__Jerk-continuous-online-trajectory-generator-with-constraints.git
+cd Haoran-Zhao__Jerk-continuous-online-trajectory-generator-with-constraints
 docker build --progress=plain -t osrr/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo .
 docker run --rm --name osrr_jerkotg -e ROS_MASTER_URI=http://localhost:11353 osrr/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo
 # only stage 1 / only stage 2:
