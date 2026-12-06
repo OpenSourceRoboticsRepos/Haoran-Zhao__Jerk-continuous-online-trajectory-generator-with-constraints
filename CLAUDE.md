@@ -43,3 +43,10 @@ docker run --rm --name osrr_jerkotg -e ROS_MASTER_URI=http://localhost:11353 osr
 ```
 
 CPU only; no GPU needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo osrr/haoran-zhao__jerk-continuous-online-trajectory-generator-with-constraints:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
